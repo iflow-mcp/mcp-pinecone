@@ -114,7 +114,7 @@ async def main():
             write_stream,
             InitializationOptions(
                 server_name="pinecone-mcp",
-                server_version=importlib.metadata.version("mcp-pinecone"),
+                server_version="0.1.8",
                 capabilities=server.get_capabilities(
                     notification_options=NotificationOptions(resources_changed=True),
                     experimental_capabilities={},

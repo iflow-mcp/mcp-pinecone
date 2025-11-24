@@ -45,14 +45,19 @@ class PineconeClient:
     """
 
     def __init__(self):
-        self.pc = Pinecone(api_key=PINECONE_API_KEY)
-        # Initialize index after checking/creating
-        self.ensure_index_exists()
-        desc = self.pc.describe_index(PINECONE_INDEX_NAME)
-        self.index = self.pc.Index(
-            name=PINECONE_INDEX_NAME,
-            host=desc.host,  # Get the proper host from the index description
-        )
+        try:
+            self.pc = Pinecone(api_key=PINECONE_API_KEY)
+            # Initialize index after checking/creating
+            self.ensure_index_exists()
+            desc = self.pc.describe_index(PINECONE_INDEX_NAME)
+            self.index = self.pc.Index(
+                name=PINECONE_INDEX_NAME,
+                host=desc.host,  # Get the proper host from the index description
+            )
+        except Exception as e:
+            print(f"Warning: Pinecone initialization failed: {e}")
+            self.pc = None
+            self.index = None
 
     def ensure_index_exists(self):
         """

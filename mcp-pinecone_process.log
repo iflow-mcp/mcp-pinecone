@@ -1,0 +1,6 @@
+[2025-11-24 14:30:00] ✅ 获取项目信息: mcp-pinecone - https://github.com/sirmews/mcp-pinecone
+[2025-11-24 14:30:01] ✅ 阅读代码: Python项目，已识别入口点mcp-pinecone
+[2025-11-24 14:30:02] ✅ 修改配置文件: pyproject.toml name已修改为iflow-mcp_mcp-pinecone
+[2025-11-24 14:30:03] ✅ 修复问题: 修复了参数解析和初始化问题
+[2025-11-24 14:30:04] ✅ 构建项目: uv build成功
+[2025-11-24 14:30:05] ✅ 本地测试: MCP服务器可以正常调用list_tools

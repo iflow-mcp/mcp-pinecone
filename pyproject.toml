@@ -1,5 +1,5 @@
 [project]
-name = "mcp-pinecone"
+name = "iflow-mcp_mcp-pinecone"
 version = "0.1.8"
 description = "Read and write to Pinecone from Claude Desktop with Model Context Protocol."
 readme = "README.md"
@@ -24,6 +24,9 @@ email = "nav@perfectlycromulent.dev"
 [build-system]
 requires = [ "hatchling",]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_pinecone"]
 
 [project.scripts]
 mcp-pinecone = "mcp_pinecone:main"
